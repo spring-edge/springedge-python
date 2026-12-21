@@ -1,0 +1,40 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Shared SpringEdge SDK test cases (SMS + WhatsApp) and unit tests
+        run: python -m unittest discover -s tests -p "test_*.py"
+      - name: End-to-end against the mock SpringEdge API (nothing real is sent)
+        run: |
+          node mock-server/server.mjs 8787 &
+          for i in $(seq 1 20); do curl -s -o /dev/null http://127.0.0.1:8787/v1/__mock/stats && break; sleep 0.5; done
+          MOCK_URL=http://127.0.0.1:8787 python tests/integration.py
+      - name: Build the package and install it in a clean environment
+        run: |
+          python -m pip install --quiet build
+          python -m build
+          python -m venv /tmp/v && /tmp/v/bin/pip install --quiet dist/*.whl
+          cd /tmp && /tmp/v/bin/python -c "import springedge; print('installed', springedge.__version__)"
