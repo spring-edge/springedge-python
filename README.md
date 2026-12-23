@@ -27,8 +27,6 @@ One API key works for both. Python 3.10 or newer, standard library only, type hi
 pip install springedge
 ```
 
-Until 1.0.0 is on PyPI, install the wheel from the [latest GitHub release](https://github.com/spring-edge/springedge-python/releases/latest): `pip install springedge-1.0.0-py3-none-any.whl`.
-
 You need a SpringEdge account and an API key (SpringEdge panel → Developers → API Keys). Keep the key out of your code:
 
 ```python

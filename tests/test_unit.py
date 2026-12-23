@@ -179,8 +179,8 @@ class SpringEdgePassthroughTests(unittest.TestCase):
 
 class HelpersAndExportsTests(unittest.TestCase):
     def test_exports_and_error_aliases(self):
-        self.assertEqual(springedge.VERSION, "1.0.0")
-        self.assertEqual(springedge.__version__, "1.0.0")
+        self.assertEqual(springedge.VERSION, "1.0.1")
+        self.assertEqual(springedge.__version__, "1.0.1")
         self.assertIs(springedge.SpringEdgeError, wa.SpringEdgeWhatsAppError)
         self.assertIs(springedge.SpringEdgeError, springedge.errors.SpringEdgeError)
         self.assertIs(springedge.ValidationError, wa.ValidationError)

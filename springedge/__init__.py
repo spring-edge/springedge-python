@@ -49,7 +49,7 @@ from .whatsapp import (
     verify_signature,
 )
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 __version__ = VERSION
 
 __all__ = [

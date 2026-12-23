@@ -1,22 +1,22 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "springedge"
-version = "1.0.0"
+version = "1.0.1"
 description = "Official SpringEdge SMS and WhatsApp API for Python: DLT SMS with sender IDs and templates, WhatsApp templates, media and buttons, delivery status and signed webhooks. Standard library only."
 readme = "README.md"
 keywords = ["springedge", "sms", "whatsapp", "whatsapp-business-api", "sms-api", "dlt", "india", "otp", "bulk-sms"]
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Spring Edge", email = "contact@springedge.com" },
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
